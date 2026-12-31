@@ -1,0 +1,13 @@
+# 2022 originals: they contain passwords and personal details
+/project.py
+/print.pdf
+
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+*.tsbuildinfo
+.vercel/
+.impeccable/

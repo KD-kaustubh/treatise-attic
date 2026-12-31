@@ -1,0 +1,55 @@
+/* The Treatise Attic: a limewashed wall, cloth-bound spines, and the red bahi-khata account book. */
+:root {
+  --wall: #e3ebee;
+  --page: #ffffff;
+  --ink: #16243b;
+  --ink-soft: #46546a;
+  --rule: #c3d0d6;
+  --control: #6d7d8c;
+  --khata: #a3182b;
+  --khata-press: #83101f;
+  --on-khata: #ffffff;
+  --turmeric: #f0b429;
+  --on-turmeric: #16243b;
+  --green: #1f5a4a;
+  --bar: #a3182b;
+  --gap: #cbd7dc;
+  --board: #7b4a2d;
+  --board-edge: #5b341d;
+  --shade: rgb(22 36 59 / 0.22);
+  color-scheme: light;
+
+  --display: "Rozha One", "Nirmala UI", serif;
+  --text: "Hind", "Nirmala UI", system-ui, sans-serif;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="dark"] {
+  --wall: #121c2c;
+  --page: #1b2940;
+  --ink: #e8eef2;
+  --ink-soft: #b3c0cd;
+  --rule: #33445f;
+  --control: #8496ab;
+  --khata: #ff8a8f;
+  --khata-press: #ffa7ab;
+  --on-khata: #16243b;
+  --green: #7cc4ac;
+  --bar: #e8606a;
+  --gap: #0b1320;
+  --board: #5a3823;
+  --board-edge: #3a2214;
+  --shade: rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+/* Book cloth is dyed, so it keeps its colour in both themes. */
+.cloth-red { --cloth: #a3182b; }
+.cloth-green { --cloth: #1f5a4a; }
+.cloth-navy { --cloth: #2a4a7f; }
+.cloth-ochre { --cloth: #855600; }
+.cloth-plum { --cloth: #6a2f59; }
+.cloth-teal { --cloth: #11606b; }
+.cloth-turmeric { --cloth: #f0b429; --cloth-ink: #16243b; --band: #16243b; }
+.cloth-brick { --cloth: #97411f; }
+.cloth-slate { --cloth: #46546a; }

@@ -1,0 +1,22 @@
+[project]
+name = "treatise-attic"
+version = "0.1.0"
+description = "API for The Treatise Attic, a small bookshop"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.170.8",
+    "psycopg[binary]>=3.3.11",
+    "sqlalchemy>=2.1.10",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "uvicorn>=0.58.0",
+]
