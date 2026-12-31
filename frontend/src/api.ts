@@ -58,11 +58,21 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
   return data;
 }
 
+export const ALL_BOOKS = "/books?q=&genre=&author=&sort=genre";
+
 const RETRIES = 3;
+
+/** The last answers, so going back shows the page at once, at the height you left it. Always checked again. */
+const seen = new Map<string, unknown>();
 
 /** Loads a path. Keeps the last result on screen while the next one loads, and waits out a database that is waking up. */
 export function useApi<T>(path: string | null, version = 0) {
-  const [state, setState] = useState<{ data?: T; error?: ApiError; loading: boolean }>({ loading: true });
+  const key = `${version} ${path}`;
+  const [state, setState] = useState<{ data?: T; /** the path data came from */ of?: string | null; error?: ApiError; loading: boolean }>(() => ({
+    data: seen.get(key) as T,
+    of: path,
+    loading: true,
+  }));
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -71,7 +81,12 @@ export function useApi<T>(path: string | null, version = 0) {
     let timer = 0;
     const load = (left: number) => {
       api<T>(path, { signal: controller.signal }).then(
-        (data) => !controller.signal.aborted && setState({ data, loading: false }),
+        (data) => {
+          if (controller.signal.aborted) return;
+          if (seen.size > 40) seen.clear();
+          seen.set(key, data);
+          setState({ data, of: path, loading: false });
+        },
         (error) => {
           if (controller.signal.aborted) return;
           const waking = error.status === 0 || error.status >= 500;
@@ -80,7 +95,7 @@ export function useApi<T>(path: string | null, version = 0) {
         },
       );
     };
-    setState((previous) => ({ data: previous.data, loading: true }));
+    setState((previous) => (seen.has(key) ? { data: seen.get(key) as T, of: path, loading: true } : { data: previous.data, of: previous.of, loading: true }));
     load(RETRIES);
     return () => {
       controller.abort();

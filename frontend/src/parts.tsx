@@ -1,6 +1,6 @@
 import { Moon, RotateCcw, Sun } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { type ReactNode, useState } from "react";
+import { Link, NavLink, Outlet, ScrollRestoration, useNavigate } from "react-router-dom";
 import { ApiError } from "./api";
 import { useShop } from "./shop";
 
@@ -65,11 +65,6 @@ function SandboxBar() {
 }
 
 export function Layout() {
-  const { pathname } = useLocation();
-  // Start each page at the top, and let screen readers know it changed.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
   return (
     <>
       <a className="skip" href="#main">
@@ -92,6 +87,7 @@ export function Layout() {
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
+      <ScrollRestoration />
     </>
   );
 }

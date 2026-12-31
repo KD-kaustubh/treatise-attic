@@ -6,7 +6,8 @@ A small bookshop you can browse as a customer or run as the owner. I first wrote
 
 ## What you can do
 
-- **Browse the shelf.** Every spine is a book. Its width comes from the page count, its colour from the genre, and a ribbon marks a bestseller. Search by title, author or ISBN.
+- **Browse the shelves.** 511 books stand on 12 shelves, and every spine is a book. Its width comes from the page count, its colour from the shelf, and a ribbon marks a bestseller. Search by title, author or ISBN, or switch to a plain catalogue.
+- **Take a book down.** The spine turns round and becomes the cover, with its neighbours shown below. Going back returns you to the same place on the shelf.
 - **Run the shop.** "Open my shop" gives you a private copy with a few weeks of past sales. Record sales and purchases, add books, and read the ledger. Nobody else sees your changes, and the copy is deleted after 24 hours.
 - **Compare then and now.** `/then-and-now` puts the 2022 code beside today's.
 
@@ -54,7 +55,7 @@ uv run pytest
 ## How it works
 
 - **Backend:** FastAPI, SQLAlchemy and Postgres. The rules live in `backend/shop.py`.
-- **Frontend:** React and TypeScript with plain CSS. The shelf is `frontend/src/Shelf.tsx`.
+- **Frontend:** React and TypeScript with plain CSS. The shelf is `frontend/src/Shelf.tsx`; which genre stands on which shelf is set in `frontend/src/shelves.ts`.
 - **Sandboxes:** opening a shop copies the public one. The browser holds a random key in an HttpOnly cookie, and the database keeps only its hash. Expired copies are deleted when the next one is made.
 - **Selling the last copy:** one SQL statement checks the stock and lowers it, so two simultaneous sales cannot both succeed.
 
@@ -66,4 +67,4 @@ To change the public catalogue, edit `backend/seed/books.json` and run `seed.py`
 
 ## Data
 
-ISBNs and page counts come from [Open Library](https://openlibrary.org). Prices, stock and past sales are made up. Fonts are Rozha One and Hind by the Indian Type Foundry.
+ISBNs and page counts come from [Open Library](https://openlibrary.org). Many titles were picked from [Wikidata](https://www.wikidata.org) lists. Genres and years of first publication were set by hand. Prices, stock and past sales are made up. Fonts are Rozha One and Hind by the Indian Type Foundry.

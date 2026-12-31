@@ -15,7 +15,7 @@ from schemas import NewBook
 
 SANDBOX_LIFETIME = timedelta(hours=24)
 MAX_SANDBOXES = 1000
-MAX_BOOKS = 300
+MAX_BOOKS = 800
 MAX_MOVEMENTS = 2000
 PAGE_SIZE = 50
 LOW_STOCK = 3
